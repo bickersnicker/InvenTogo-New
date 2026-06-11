@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvenTogo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>InvenTogo</h1>
+      <p>Simple inventory tracking with stock status, cost, reorder planning, and adjustment log.</p>
+    </header>
+
+    <section class="controls-panel">
+      <div class="search-filter">
+        <label>
+          Search
+          <input id="searchInput" type="search" placeholder="Search product or category" />
+        </label>
+        <label>
+          Category
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </div>
+      <div class="budget-panel">
+        <label>
+          Reorder Budget
+          <div class="budget-row">
+            <span>$</span>
+            <input id="budgetInput" type="number" min="0" step="0.01" value="0" />
+          </div>
+        </label>
+        <div class="budget-summary">
+          <span>Reorder total:</span>
+          <strong id="reorderTotal">$0.00</strong>
+        </div>
+        <div id="budgetWarning" class="warning hidden">Over budget</div>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table id="productTable">
+        <thead>
+          <tr>
+            <th data-key="name">Product</th>
+            <th data-key="quantity">Qty</th>
+            <th data-key="unit">Unit</th>
+            <th data-key="threshold">Threshold</th>
+            <th data-key="costPerUnit">Cost / unit</th>
+            <th data-key="stockedIn">Stocked In</th>
+            <th data-key="bestBefore">Best Before</th>
+            <th data-key="category">Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="form-section">
+      <h2>Add Item</h2>
+      <form id="addItemForm">
+        <div class="form-grid">
+          <label>Product name<input name="name" required /></label>
+          <label>Quantity<input name="quantity" type="number" min="0" step="0.01" required /></label>
+          <label>Unit
+            <select name="unit" required>
+              <option value="units">units</option>
+              <option value="g">g</option>
+              <option value="kg">kg</option>
+              <option value="ml">ml</option>
+              <option value="L">L</option>
+              <option value="oz">oz</option>
+              <option value="portions">portions</option>
+            </select>
+          </label>
+          <label>Reorder threshold<input name="threshold" type="number" min="0" step="0.01" required /></label>
+          <label>Cost per unit<input name="costPerUnit" type="number" min="0" step="0.01" required /></label>
+          <label>Stocked in date<input name="stockedIn" type="date" required /></label>
+          <label>Best before date<input name="bestBefore" type="date" /></label>
+          <label>Category<input name="category" required /></label>
+        </div>
+        <button type="submit">Add item</button>
+      </form>
+    </section>
+
+    <section class="log-panel">
+      <h2>Adjustment Log</h2>
+      <div class="log-table-wrap">
+        <table id="adjustmentLogTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Product</th>
+              <th>Before</th>
+              <th>After</th>
+              <th>Change</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="stockModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+      <h3>Adjust stock</h3>
+      <form id="adjustForm">
+        <div class="form-grid">
+          <div>
+            <label>Product<input id="modalProductName" type="text" disabled /></label>
+          </div>
+          <label>Current quantity<input id="modalCurrentQty" type="number" disabled /></label>
+          <label>New quantity<input id="modalNewQty" name="newQty" type="number" min="0" step="0.01" required /></label>
+          <label>Reason
+            <select id="modalReason" name="reason" required>
+              <option value="stock count">Stock count</option>
+              <option value="used in production">Used in production</option>
+              <option value="sold">Sold</option>
+              <option value="damaged/spoiled">Damaged/spoiled</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit">Save adjustment</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
